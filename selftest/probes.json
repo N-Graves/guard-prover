@@ -1,0 +1,25 @@
+{
+  "probes": [
+    {"name": "crash markers make NameError CRASHED", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "    if any(m in texts for m in CRASH_MARKERS):\n        return CRASHED, failing\n", "replacement": "",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "name_error"], "timeout_s": 300},
+    {"name": "anchor must match exactly once", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "    if n != 1:", "replacement": "    if n == 0:",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "anchor_twice"], "timeout_s": 300},
+    {"name": "restore is re-hashed", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "        if now != self.sha:", "replacement": "        if False:",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "corrupted"], "timeout_s": 300},
+    {"name": "SIGTERM handler restores", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "    for sig in (signal.SIGINT, signal.SIGTERM):\n        signal.signal(sig, _emergency_restore)\n", "replacement": "",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "sigterm"], "timeout_s": 300},
+    {"name": "a passing run is DECORATIVE", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "    if res['exit_code'] == 0 and not res['failures']:\n        return DECORATIVE, []\n", "replacement": "",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "decorative"], "timeout_s": 300},
+    {"name": "expected failures are checked", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "        if not all(", "replacement": "        if False and not all(",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "wrong_expected"], "timeout_s": 300},
+    {"name": "broken baseline is reported", "file": "guard_prover.py", "cwd": "..",
+     "anchor": "    if baseline['timed_out'] or baseline['exit_code'] != 0 or baseline['failures']:", "replacement": "    if False:",
+     "test_cmd": ["bash", "scripts/test.sh", "-k", "baseline_broken"], "timeout_s": 300}
+  ]
+}
