@@ -11,6 +11,8 @@ Open an issue with what you ran, what you expected and what happened. Include ve
 3. Run the checks before you open the pull request:
 
 ```bash
+python3 -m venv .venv && .venv/bin/pip install pytest
+(cd fixtures/vitest && npm install)
 python3 -m unittest discover -s tests -v
 ```
 

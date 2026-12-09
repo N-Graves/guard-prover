@@ -1,5 +1,7 @@
 # guard-prover
 
+[![CI](https://github.com/N-Graves/guard-prover/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/guard-prover/actions/workflows/ci.yml)
+
 Proves that a test actually guards the code it claims to. It removes the guard, checks the test fails, puts the file back byte for byte, and checks it again.
 
 A test that passes whether or not the guard exists proves nothing. Doing this by hand has gone wrong in a few ways:
