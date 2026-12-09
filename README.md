@@ -13,6 +13,18 @@ This tool does each step the same way every time.
 
 Plain Python 3.12, standard library only.
 
+## Quick start
+
+Needs Python 3 and nothing else: standard library only, no install step.
+
+```bash
+git clone https://github.com/N-Graves/guard-prover.git
+cd guard-prover
+python3 guard_prover.py --help
+```
+
+Copy `guard_prover.py` anywhere on your PATH if you want to run it from other folders.
+
 ## Use
 
 ```
@@ -69,3 +81,7 @@ python3 guard_prover.py run selftest/probes.json   # guard-prover proving its ow
 ```
 
 The fixtures cover a real guard (`RED`), a decorative test, a `NameError` probe (`CRASHED`), an anchor that matches more than once (refused, file untouched), a SIGTERM partway through a run (file restored), and a deliberately corrupted restore (caught).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
